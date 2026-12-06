@@ -1,0 +1,14 @@
+{
+  "name": "dinar",
+  "version": "0.4.7",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check src/payroll.js && node --check public/app.js && node --check public/payroll.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
