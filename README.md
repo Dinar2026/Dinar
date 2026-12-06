@@ -1,4 +1,4 @@
-# DINAR 0.4.7 — Calculadora salarial web
+# DINAR 0.4.6 — Calculadora salarial web
 
 ## Ejecutar en Mac
 Requiere Node.js 18 o superior (Node 22 recomendado).
@@ -19,7 +19,7 @@ Esta versión es estática: el cálculo se ejecuta íntegramente en el navegador
 ```bash
 git init
 git add .
-git commit -m "DINAR 0.4.7"
+git commit -m "DINAR 0.4.6"
 git branch -M main
 git remote add origin https://github.com/TU_USUARIO/dinar.git
 git push -u origin main
@@ -47,3 +47,8 @@ La retribución en especie se resta del efectivo bruto; el ingreso a cuenta no r
 ## Fuentes normativas de referencia
 - AEAT, Retenciones 2026: https://sede.agenciatributaria.gob.es/Sede/Retenciones.shtml
 - BOE, Orden PJC/297/2026: https://www.boe.es/eli/es/o/2026/03/30/pjc297
+
+
+## Gestión de ejercicios fiscales
+
+Los parámetros de cada ejercicio se mantienen separados en `YEAR_CONFIGS` dentro de `src/payroll.js` (y su copia estática `public/payroll.js`). Solo se habilitan ejercicios con parámetros incorporados y validados. En esta versión, 2026 está disponible como estimación orientativa; 2027 aparece deshabilitado hasta que se incorporen y validen sus parámetros oficiales. El motor de IRPF sigue siendo simplificado y no debe presentarse como algoritmo oficial AEAT.

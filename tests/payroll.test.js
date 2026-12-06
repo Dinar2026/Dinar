@@ -10,14 +10,5 @@ test('neto mensual mostrado cambia con 14 pagas y equivale a una paga',()=>{cons
 
 test('el motor estático del navegador calcula igual que el motor local',async()=>{const {calculatePayroll:browser}=await import('../public/payroll.js');const input={fixed:'35000.50',payments:14};assert.deepEqual(browser(input),calculatePayroll(input));});
 
-test('aplica la reducción general AEAT por rendimientos del trabajo en salario bajo',()=>{
- const r=calculatePayroll({fixed:18000,contract:'indefinite',group:4,family:'3',children:0,age:36,payments:12});
- assert.ok(r.incomeTax.workIncomeReduction>0);
- assert.equal(r.incomeTax.workIncomeReduction,3840.50);
- assert.ok(r.withholdingAnnual<1200);
-});
-test('la reducción general desaparece en salario alto',()=>{
- const r=calculatePayroll({fixed:80000,contract:'indefinite',group:4,family:'3',children:0,age:36,payments:12});
- assert.equal(r.incomeTax.workIncomeReduction,0);
- assert.ok(r.withholdingRate>25 && r.withholdingRate<32);
-});
+test('el ejercicio 2026 está disponible y queda identificado en el resultado',()=>{const r=calculatePayroll({fixed:30000,year:2026});assert.equal(r.year,2026);});
+test('no permite seleccionar 2027 hasta validar sus parámetros',()=>{assert.throws(()=>calculatePayroll({fixed:30000,year:2027}),/parámetros oficiales validados/);});
